@@ -1,7 +1,7 @@
 # jogo-neko-snack
 um jogo inspirado no famoso "jogo da cobrinha", mas feito com gatinhos!
 
-🐱 Neko Snack — Gatinho & Peixinho Pixel Art 🐟
+🐱 Neko Snack Game🐟
 
 Um jogo da cobrinha fofo em estética 100% Pixel Art, onde você controla um gatinho quadradinho que vai ficando cada vez mais comprido conforme come peixinhos azuis pelo jardim!
 
