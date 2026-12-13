@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Neko Snack - Gatinho & Peixinho Pixel Art</title>
+  <!-- Fonte Pixel Art Retrô -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-outer: #fce7f3;
+      --bg-pattern: #fbcfe8;
+      --panel-bg: #fffbeb;
+      --panel-border: #4a2c2a;
+      --panel-shadow: #c2856c;
+      --accent-orange: #ff8c42;
+      --accent-orange-dark: #d95d1e;
+      --accent-blue: #60a5fa;
+      --accent-blue-dark: #2563eb;
+      --accent-green: #4ade80;
+      --accent-green-dark: #16a34a;
+      --accent-pink: #f472b6;
+      --text-main: #3b2322;
+      --text-muted: #7c5855;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--bg-outer);
+      background-image:
+        radial-gradient(var(--bg-pattern) 3px, transparent 3px),
+        radial-gradient(var(--bg-pattern) 3px, var(--bg-outer) 3px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+      font-family: 'Press Start 2P', monospace;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    /* Moldura Pixel Art */
+    .pixel-box {
+      background: var(--panel-bg);
+      border: 4px solid var(--panel-border);
+      box-shadow:
+        inset -4px -4px 0px #ebd8b7,
+        inset 4px 4px 0px #ffffff,
+        0 6px 0px rgba(74, 44, 42, 0.25);
+      border-radius: 4px;
+    }
+
+    .pixel-btn {
+      font-family: 'Press Start 2P', monospace;
+      border: 4px solid var(--panel-border);
+      background: #fde68a;
+      color: var(--text-main);
+      padding: 10px 14px;
+      font-size: 11px;
+      cursor: pointer;
+      box-shadow:
+        inset -3px -3px 0px #f59e0b,
+        inset 3px 3px 0px #fef3c7,
+        0 4px 0px var(--panel-border);
+      transition: transform 0.06s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .pixel-btn:hover:not(:disabled) {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+    }
+
+    .pixel-btn:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow:
+        inset -2px -2px 0px #f59e0b,
+        inset 2px 2px 0px #fef3c7,
+        0 1px 0px var(--panel-border);
+    }
+
+    .pixel-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .pixel-btn.orange {
+      background: #ff9f43;
+      color: #fff;
+      text-shadow: 2px 2px 0px #7c2d12;
+      box-shadow:
+        inset -3px -3px 0px #d95d1e,
+        inset 3px 3px 0px #ffbe76,
+        0 4px 0px var(--panel-border);
+    }
+
+    .pixel-btn.green {
+      background: #4ade80;
+      color: #14532d;
+      box-shadow:
+        inset -3px -3px 0px #16a34a,
+        inset 3px 3px 0px #bbf7d0,
+        0 4px 0px var(--panel-border);
+    }
+
+    .pixel-btn.blue {
+      background: #7dd3fc;
+      color: #0c4a6e;
+      box-shadow:
+        inset -3px -3px 0px #0284c7,
+        inset 3px 3px 0px #e0f2fe,
+        0 4px 0px var(--panel-border);
+    }
+
+    .pixel-btn.pink {
+      background: #f9a8d4;
+      color: #831843;
+      box-shadow:
+        inset -3px -3px 0px #db2777,
+        inset 3px 3px 0px #fce7f3,
+        0 4px 0px var(--panel-border);
+    }
+
+    /* Container Principal */
+    .game-wrapper {
+      width: 100%;
+      max-width: 680px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+    }
+
+    /* Cabeçalho / Título */
+    .header-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      flex-wrap: wrap;
+    }
+
+    .game-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: #d95d1e;
+      text-shadow: 2px 2px 0px #fde68a;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* HUD de Pontos, Recorde e Carteira */
+    .hud-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .hud-card {
+      padding: 10px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+    }
+
+    .hud-label {
+      font-size: 8px;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+    }
+
+    .hud-value {
+      font-size: 15px;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hud-value.fish-color {
+      color: #0284c7;
+    }
+
+    .hud-value.record-color {
+      color: #d97706;
+    }
+
+    .hud-value.wallet-color {
+      color: #db2777;
+    }
+
+    /* Área do Canvas */
+    .canvas-container {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      aspect-ratio: 1 / 1;
+      padding: 8px;
+      background: #86efac;
+      border: 4px solid var(--panel-border);
+      box-shadow:
+        inset -4px -4px 0px #22c55e,
+        inset 4px 4px 0px #dcfce7,
+        0 8px 0px rgba(74, 44, 42, 0.3);
+      border-radius: 4px;
+    }
+
+    canvas#gameCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border: 3px solid var(--panel-border);
+      background-color: #d9f99d;
+    }
+
+    /* Overlays sobre o Canvas (Início, Pausa, Game Over) */
+    .canvas-overlay {
+      position: absolute;
+      inset: 11px;
+      background: rgba(255, 251, 235, 0.92);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      text-align: center;
+      gap: 14px;
+      z-index: 10;
+    }
+
+    .canvas-overlay.hidden {
+      display: none;
+    }
+
+    .overlay-title {
+      font-size: 18px;
+      color: #ea580c;
+      text-shadow: 2px 2px 0px #fed7aa;
+      line-height: 1.4;
+    }
+
+    .overlay-subtitle {
+      font-size: 10px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      max-width: 360px;
+    }
+
+    .speed-selector {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .speed-btn {
+      font-size: 9px;
+      padding: 7px 10px;
+    }
+
+    .speed-btn.active {
+      background: #ff9f43;
+      color: #fff;
+      box-shadow:
+        inset -2px -2px 0px #d95d1e,
+        inset 2px 2px 0px #ffbe76,
+        0 2px 0px var(--panel-border);
+    }
+
+    /* Controles Touch / Mobile D-Pad */
+    .dpad-container {
+      display: grid;
+      grid-template-columns: repeat(3, 54px);
+      grid-template-rows: repeat(2, 50px);
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .dpad-btn {
+      padding: 0;
+      font-size: 16px;
+      width: 54px;
+      height: 50px;
+    }
+
+    /* MODAL DA LOJINHA */
+    .shop-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(45, 22, 20, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      z-index: 100;
+    }
+
+    .shop-backdrop.hidden {
+      display: none;
+    }
+
+    .shop-modal {
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: #fffbeb;
+    }
+
+    .shop-header {
+      padding: 14px 16px;
+      background: #fed7aa;
+      border-bottom: 4px solid var(--panel-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .shop-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .shop-title {
+      font-size: 14px;
+      color: #9a3412;
+    }
+
+    .shop-wallet-badge {
+      background: #fff;
+      border: 3px solid var(--panel-border);
+      padding: 6px 10px;
+      font-size: 11px;
+      color: #0284c7;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Pré-visualização do Gatinho na Loja */
+    .shop-preview-bar {
+      background: #ecfccb;
+      border-bottom: 4px solid var(--panel-border);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .preview-canvas-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    canvas#previewCanvas {
+      width: 144px;
+      height: 64px;
+      border: 3px solid var(--panel-border);
+      background: #d9f99d;
+    }
+
+    .preview-info {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .preview-info-title {
+      font-size: 10px;
+      color: #365314;
+    }
+
+    .preview-info-sub {
+      font-size: 9px;
+      color: #4d7c0f;
+      line-height: 1.5;
+    }
+
+    /* Abas da Loja */
+    .shop-tabs {
+      display: flex;
+      background: #fde68a;
+      border-bottom: 4px solid var(--panel-border);
+      padding: 8px 12px 0 12px;
+      gap: 8px;
+    }
+
+    .shop-tab {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 10px;
+      padding: 10px 14px;
+      border: 4px solid var(--panel-border);
+      border-bottom: none;
+      background: #fcd34d;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-radius: 4px 4px 0 0;
+      position: relative;
+      top: 4px;
+    }
+
+    .shop-tab.active {
+      background: #fffbeb;
+      color: #d95d1e;
+      padding-bottom: 14px;
+    }
+
+    /* Grade de Itens da Loja */
+    .shop-grid {
+      padding: 14px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 12px;
+      flex: 1;
+    }
+
+    .shop-item-card {
+      background: #ffffff;
+      border: 3px solid var(--panel-border);
+      box-shadow: 0 4px 0px #d6c3a5;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      position: relative;
+      transition: transform 0.08s ease;
+    }
+
+    .shop-item-card.equipped {
+      background: #fef9c3;
+      border-color: #ea580c;
+      box-shadow: 0 4px 0px #fdba74;
+    }
+
+    .shop-item-card.special {
+      background: linear-gradient(180deg, #fff1f2 0%, #ffffff 100%);
+    }
+
+    .special-tag {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: #f43f5e;
+      color: #fff;
+      font-size: 7px;
+      padding: 3px 5px;
+      border: 2px solid var(--panel-border);
+    }
+
+    .item-icon-canvas {
+      width: 64px;
+      height: 64px;
+      border: 2px solid #e5e7eb;
+      background: #f8fafc;
+    }
+
+    .item-name {
+      font-size: 9px;
+      color: var(--text-main);
+      line-height: 1.4;
+      min-height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .item-desc {
+      font-size: 7px;
+      color: var(--text-muted);
+      line-height: 1.4;
+      min-height: 20px;
+    }
+
+    .item-action-btn {
+      width: 100%;
+      font-size: 8px;
+      padding: 8px 6px;
+      margin-top: auto;
+    }
+
+    /* Toast de Notificação Pixel */
+    .toast-msg {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #4a2c2a;
+      color: #fef3c7;
+      border: 3px solid #fde68a;
+      padding: 10px 16px;
+      font-size: 10px;
+      z-index: 200;
+      transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      pointer-events: none;
+      text-align: center;
+      box-shadow: 0 6px 0 rgba(0,0,0,0.25);
+    }
+
+    .toast-msg.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 520px) {
+      .game-title { font-size: 11px; }
+      .hud-label { font-size: 7px; }
+      .hud-value { font-size: 12px; }
+      .pixel-btn { padding: 8px 10px; font-size: 9px; }
+      .shop-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="game-wrapper">
+    <!-- Barra Superior -->
+    <header class="header-bar pixel-box">
+      <div class="game-title">
+        <span>🐱</span>
+        <span>NEKO SNACK</span>
+      </div>
+      <div class="header-actions">
+        <button id="btnSound" class="pixel-btn" title="Ativar/Desativar Som">🔊</button>
+        <button id="btnOpenShop" class="pixel-btn pink">🛍️ LOJA</button>
+      </div>
+    </header>
+
+    <!-- Caixas de Pontuação, Recorde e Peixinhos na Carteira -->
+    <section class="hud-grid">
+      <div class="hud-card pixel-box">
+        <span class="hud-label">PONTOS</span>
+        <div class="hud-value fish-color">
+          <span>🐟</span>
+          <span id="scoreDisplay">0</span>
+        </div>
+      </div>
+      <div class="hud-card pixel-box">
+        <span class="hud-label">RECORDE</span>
+        <div class="hud-value record-color">
+          <span>👑</span>
+          <span id="highScoreDisplay">0</span>
+        </div>
+      </div>
+      <div class="hud-card pixel-box">
+        <span class="hud-label">PEIXINHOS</span>
+        <div class="hud-value wallet-color">
+          <span>💰</span>
+          <span id="walletDisplay">0</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Palco Principal do Jogo -->
+    <main class="canvas-container">
+      <canvas id="gameCanvas" width="480" height="480"></canvas>
+
+      <!-- Tela Inicial -->
+      <div id="startOverlay" class="canvas-overlay">
+        <div class="overlay-title">🐱 GATINHO & PEIXINHO 🐟</div>
+        <p class="overlay-subtitle">
+          Ajude o gatinho a comer os peixinhos azuis para crescer bem comprido!
+          Use os peixinhos na <strong>LOJA</strong> para desbloquear pelagens e chapéus fofos!
+        </p>
+
+        <div class="speed-selector">
+          <span style="font-size: 8px; color: #7c5855;">RITMO:</span>
+          <button class="pixel-btn speed-btn" data-speed="165">CALMO</button>
+          <button class="pixel-btn speed-btn active" data-speed="125">NORMAL</button>
+          <button class="pixel-btn speed-btn" data-speed="90">RÁPIDO</button>
+        </div>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;">
+          <button id="btnStartGame" class="pixel-btn green" style="font-size: 13px; padding: 14px 22px;">
+            ▶ JOGAR
+          </button>
+          <button id="btnStartShop" class="pixel-btn pink" style="font-size: 11px; padding: 14px 16px;">
+            🛍️ LOJINHA
+          </button>
+        </div>
+        <div style="font-size: 8px; color: #7c5855;">
+          TECLADO: SETAS / WASD &nbsp;|&nbsp; TOQUE: BOTÕES ABAIXO
+        </div>
+      </div>
+
+      <!-- Tela de Pausa -->
+      <div id="pauseOverlay" class="canvas-overlay hidden">
+        <div class="overlay-title">⏸ PAUSADO</div>
+        <p class="overlay-subtitle">O gatinho está tirando um cochilo rápido...</p>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;">
+          <button id="btnResumeGame" class="pixel-btn green">▶ CONTINUAR</button>
+          <button id="btnPauseShop" class="pixel-btn pink">🛍️ LOJA</button>
+        </div>
+      </div>
+
+      <!-- Tela de Game Over -->
+      <div id="gameOverOverlay" class="canvas-overlay hidden">
+        <div class="overlay-title" style="color: #dc2626;">😿 AI, MIAU!</div>
+        <p id="gameOverReason" class="overlay-subtitle">O gatinho bateu o focinho!</p>
+        <div class="pixel-box" style="padding: 10px 16px; display: flex; gap: 18px; font-size: 10px;">
+          <div>PONTOS: <strong id="finalScore" style="color: #0284c7;">0</strong></div>
+          <div>RECORDE: <strong id="finalBest" style="color: #d97706;">0</strong></div>
+        </div>
+        <div id="newRecordBadge" style="display: none; color: #16a34a; font-size: 10px;">
+          ✨ NOVO RECORDE! ✨
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;">
+          <button id="btnRestartGame" class="pixel-btn orange">🔄 JOGAR DE NOVO</button>
+          <button id="btnOverShop" class="pixel-btn pink">🛍️ IR À LOJA</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Controles Direcionais na Tela (Ótimo para Mobile e Mouse) -->
+    <div class="dpad-container" aria-label="Controles Direcionais">
+      <div></div>
+      <button class="pixel-btn dpad-btn" data-dir="UP" aria-label="Cima">▲</button>
+      <div></div>
+      <button class="pixel-btn dpad-btn" data-dir="LEFT" aria-label="Esquerda">◀</button>
+      <button class="pixel-btn dpad-btn" data-dir="DOWN" aria-label="Baixo">▼</button>
+      <button class="pixel-btn dpad-btn" data-dir="RIGHT" aria-label="Direita">▶</button>
+    </div>
+  </div>
+
+  <!-- MODAL DA LOJINHA -->
+  <div id="shopModal" class="shop-backdrop hidden">
+    <div class="shop-modal pixel-box">
+      <div class="shop-header">
+        <div class="shop-title-group">
+          <span style="font-size: 18px;">🛍️</span>
+          <span class="shop-title">LOJINHA DO GATINHO</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div class="shop-wallet-badge">
+            <span>🐟</span>
+            <span id="shopWalletDisplay">0</span>
+          </div>
+          <button id="btnCloseShop" class="pixel-btn orange" style="padding: 8px 10px;">✖</button>
+        </div>
+      </div>
+
+      <!-- Barra de Pré-Visualização ao Vivo do Gatinho -->
+      <div class="shop-preview-bar">
+        <div class="preview-canvas-wrap">
+          <canvas id="previewCanvas" width="144" height="64"></canvas>
+          <div class="preview-info">
+            <div class="preview-info-title" id="previewSkinName">Pelagem: Laranja Rajado</div>
+            <div class="preview-info-sub" id="previewHatName">Acessório: Nenhum</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Abas: Cores vs Acessórios -->
+      <div class="shop-tabs">
+        <button class="shop-tab active" data-tab="skins">🎨 CORES (PELAGENS)</button>
+        <button class="shop-tab" data-tab="hats">🎩 ACESSÓRIOS</button>
+      </div>
+
+      <!-- Conteúdo Dinâmico dos Itens -->
+      <div id="shopGrid" class="shop-grid"></div>
+    </div>
+  </div>
+
+  <!-- Notificação Flutuante -->
+  <div id="toastMsg" class="toast-msg"></div>
+
+  <script>
+    /**
+     * =========================================================================
+     * 1. CONFIGURAÇÕES, CATÁLOGO DE PELAGENS & ACESSÓRIOS E PERSISTÊNCIA
+     * =========================================================================
+     */
+    const GRID_SIZE = 16;
+    const CELL_PX = 30; // 16 * 30 = 480px
+    const STORAGE_KEY = 'neko_snack_save_v1';
+
+    const CAT_SKINS = [
+      { id: 'tabby', name: 'Laranja Rajado', price: 0, special: false, desc: 'Clássico laranjinha', pattern: 'tabby', base: '#ff9f43', stripe: '#d95d1e', belly: '#ffeaa7', earInner: '#ffb8b8', eye: '#2d1b18', nose: '#ff6b81' },
+      { id: 'tuxedo', name: 'Frajola', price: 10, special: false, desc: 'Preto e branco elegante', pattern: 'tuxedo', base: '#2d3436', stripe: '#1e272e', belly: '#ffffff', earInner: '#fda4af', eye: '#facc15', nose: '#fda4af' },
+      { id: 'white', name: 'Branco Neve', price: 15, special: false, desc: 'Fofinho como nuvem', pattern: 'solid', base: '#f8fafc', stripe: '#e2e8f0', belly: '#ffffff', earInner: '#fda4af', eye: '#38bdf8', nose: '#fb7185' },
+      { id: 'black', name: 'Preto Mágico', price: 20, special: false, desc: 'Olhinhos dourados', pattern: 'solid', base: '#27272a', stripe: '#18181b', belly: '#3f3f46', earInner: '#f472b6', eye: '#fde047', nose: '#fb7185' },
+      { id: 'siamese', name: 'Siamês', price: 30, special: false, desc: 'Creme com focinho café', pattern: 'siamese', base: '#f5deb3', stripe: '#5c3a21', belly: '#fff8e7', earInner: '#d4a373', eye: '#38bdf8', nose: '#4a2c2a' },
+      { id: 'calico', name: 'Calico (Tricolor)', price: 40, special: false, desc: 'Manchinhas da sorte', pattern: 'calico', base: '#ffffff', stripe: '#f97316', spot2: '#334155', belly: '#fffbeb', earInner: '#fda4af', eye: '#16a34a', nose: '#fb7185' },
+      { id: 'strawberry', name: 'Moranguinho', price: 65, special: true, desc: 'Docinho com sementinhas', pattern: 'strawberry', base: '#ff6b8b', stripe: '#fef08a', belly: '#ffc2d1', earInner: '#4ade80', eye: '#2d1b18', nose: '#be123c' },
+      { id: 'rainbow', name: 'Arco-Íris', price: 90, special: true, desc: 'Brilha em todas as cores!', pattern: 'rainbow', base: '#ff6b6b', stripe: '#ffffff', belly: '#fef9c3', earInner: '#f472b6', eye: '#1e1b4b', nose: '#ec4899' },
+      { id: 'galaxy', name: 'Galáxia', price: 120, special: true, desc: 'Estrelinhas cósmicas', pattern: 'galaxy', base: '#312e81', stripe: '#fde047', belly: '#4338ca', earInner: '#c084fc', eye: '#67e8f9', nose: '#f472b6' }
+    ];
+
+    const CAT_HATS = [
+      { id: 'none', name: 'Sem Acessório', price: 0, special: false, desc: 'Orelhinhas livres' },
+      { id: 'bow', name: 'Laço Fofo', price: 12, special: false, desc: 'Lacinho rosa charmosa' },
+      { id: 'flower', name: 'Florzinha', price: 15, special: false, desc: 'Flor delicada na cabeça' },
+      { id: 'sprout', name: 'Plantinha', price: 18, special: false, desc: 'Brotinho verde fofo' },
+      { id: 'cap', name: 'Boné Azul', price: 25, special: false, desc: 'Estilo skatista' },
+      { id: 'normal_hat', name: 'Chapéu Normal', price: 30, special: false, desc: 'Chapéu clássico de passeio' },
+      { id: 'chef', name: 'Chapéu de Cozinheiro', price: 45, special: false, desc: 'Mestre dos peixinhos' },
+      { id: 'tophat', name: 'Cartola Elegante', price: 60, special: true, desc: 'Muito chique e refinado' },
+      { id: 'witch', name: 'Chapéu de Bruxa', price: 75, special: true, desc: 'Magia felina roxa' }
+    ];
+
+    let playerData = {
+      highScore: 0,
+      wallet: 0,
+      unlockedSkins: ['tabby'],
+      unlockedHats: ['none'],
+      equippedSkin: 'tabby',
+      equippedHat: 'none'
+    };
+
+    function loadSave() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          playerData = { ...playerData, ...parsed };
+        }
+      } catch (e) {
+        console.warn('Não foi possível carregar o progresso salvo:', e);
+      }
+    }
+
+    function persistSave() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(playerData));
+      } catch (e) {
+        console.warn('Não foi possível salvar o progresso:', e);
+      }
+    }
+
+    loadSave();
+
+    /**
+     * =========================================================================
+     * 2. EFEITOS SONOROS SINTETIZADOS (WEB AUDIO API)
+     * =========================================================================
+     */
+    const sfx = {
+      ctx: null,
+      muted: false,
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      },
+      tone(freq, type, duration, delay = 0, vol = 0.12) {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime + delay;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(vol, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration);
+      },
+      playClick() {
+        this.tone(520, 'square', 0.06, 0, 0.08);
+      },
+      playEatFish() {
+        this.tone(587.33, 'square', 0.08, 0, 0.1);
+        this.tone(880, 'square', 0.12, 0.06, 0.1);
+      },
+      playBuy() {
+        this.tone(523.25, 'square', 0.08, 0, 0.1);
+        this.tone(659.25, 'square', 0.08, 0.07, 0.1);
+        this.tone(1046.5, 'square', 0.16, 0.14, 0.1);
+      },
+      playEquip() {
+        this.tone(660, 'triangle', 0.09, 0, 0.12);
+      },
+      playGameOver() {
+        this.tone(392, 'sawtooth', 0.14, 0, 0.1);
+        this.tone(349.23, 'sawtooth', 0.14, 0.14, 0.1);
+        this.tone(293.66, 'sawtooth', 0.25, 0.28, 0.1);
+      },
+      playRecord() {
+        this.tone(523.25, 'square', 0.09, 0, 0.1);
+        this.tone(659.25, 'square', 0.09, 0.09, 0.1);
+        this.tone(783.99, 'square', 0.09, 0.18, 0.1);
+        this.tone(1046.5, 'square', 0.22, 0.27, 0.12);
+      }
+    };
+
+    /**
+     * =========================================================================
+     * 3. UTILITÁRIOS DE DESENHO PIXEL ART
+     * =========================================================================
+     */
+    function pxRect(ctx, ox, oy, s, gx, gy, gw, gh, color) {
+      ctx.fillStyle = color;
+      ctx.fillRect(
+        Math.round(ox + gx * s),
+        Math.round(oy + gy * s),
+        Math.ceil(gw * s),
+        Math.ceil(gh * s)
+      );
+    }
+
+    function getRainbowColor(index, tick) {
+      const palette = ['#ff6b6b', '#ff9f43', '#feca57', '#48dbfb', '#5f27cd', '#ff9ff3'];
+      const idx = Math.floor((tick / 8 + index) % palette.length);
+      return palette[idx];
+    }
+
+    /**
+     * Desenha o Peixinho Azul Claro Fofo em Pixel Art
+     */
+    function drawPixelFish(ctx, gx, gy, size, tick) {
+      const s = size / 16;
+      const bob = Math.sin(tick * 0.15) * (s * 0.6);
+      const ox = gx * size;
+      const oy = gy * size + bob;
+      const outline = '#1e3a8a';
+
+      // Rabinho do peixe
+      pxRect(ctx, ox, oy, s, 1, 5, 3, 6, outline);
+      pxRect(ctx, ox, oy, s, 2, 6, 2, 4, '#60a5fa');
+
+      // Corpo arredondado azul claro
+      pxRect(ctx, ox, oy, s, 4, 4, 9, 8, outline);
+      pxRect(ctx, ox, oy, s, 5, 5, 7, 6, '#7dd3fc');
+      pxRect(ctx, ox, oy, s, 6, 5, 5, 2, '#bae6fd'); // brilho superior
+
+      // Barbatanas
+      pxRect(ctx, ox, oy, s, 7, 3, 3, 1, outline);
+      pxRect(ctx, ox, oy, s, 7, 12, 3, 1, outline);
+
+      // Olhinho do peixe
+      pxRect(ctx, ox, oy, s, 10, 6, 2, 2, '#0f172a');
+      pxRect(ctx, ox, oy, s, 10, 6, 1, 1, '#ffffff');
+    }
+
+    /**
+     * Desenha cada segmento contínuo e quadradinho do corpo do gatinho + rabinho
+     */
+    function drawCatBodySegment(ctx, seg, prevSeg, nextSeg, index, totalLen, size, skin, tick) {
+      const s = size / 16;
+      const ox = seg.x * size;
+      const oy = seg.y * size;
+      const outline = '#3b2322';
+      const isTail = index === totalLen - 1;
+
+      const baseColor = skin.pattern === 'rainbow' ? getRainbowColor(index, tick) : skin.base;
+
+      // Bloco principal do corpo (12x12 centralizado para ficar quadradinho e fofo)
+      pxRect(ctx, ox, oy, s, 2, 2, 12, 12, outline);
+      pxRect(ctx, ox, oy, s, 3, 3, 10, 10, baseColor);
+
+      // Conecta visualmente com o segmento anterior para formar um corpo contínuo sem falhas
+      if (prevSeg) {
+        const dx = prevSeg.x - seg.x;
+        const dy = prevSeg.y - seg.y;
+        if (dx === 1) {
+          pxRect(ctx, ox, oy, s, 13, 2, 3, 12, outline);
+          pxRect(ctx, ox, oy, s, 12, 3, 4, 10, baseColor);
+        } else if (dx === -1) {
+          pxRect(ctx, ox, oy, s, 0, 2, 3, 12, outline);
+          pxRect(ctx, ox, oy, s, 0, 3, 4, 10, baseColor);
+        } else if (dy === 1) {
+          pxRect(ctx, ox, oy, s, 2, 13, 12, 3, outline);
+          pxRect(ctx, ox, oy, s, 3, 12, 10, 4, baseColor);
+        } else if (dy === -1) {
+          pxRect(ctx, ox, oy, s, 2, 0, 12, 3, outline);
+          pxRect(ctx, ox, oy, s, 3, 0, 10, 4, baseColor);
+        }
+      }
+
+      // Listras / manchas no corpo conforme a pelagem
+      if (skin.pattern === 'tabby' || skin.pattern === 'rainbow') {
+        const stripe = skin.pattern === 'rainbow' ? '#ffffff' : skin.stripe;
+        pxRect(ctx, ox, oy, s, 5, 3, 2, 3, stripe);
+        pxRect(ctx, ox, oy, s, 9, 3, 2, 3, stripe);
+      } else if (skin.pattern === 'calico') {
+        if (index % 2 === 0) pxRect(ctx, ox, oy, s, 4, 4, 5, 5, skin.stripe);
+        else pxRect(ctx, ox, oy, s, 7, 6, 5, 5, skin.spot2);
+      } else if (skin.pattern === 'strawberry') {
+        pxRect(ctx, ox, oy, s, 5, 5, 1, 1, skin.stripe);
+        pxRect(ctx, ox, oy, s, 10, 8, 1, 1, skin.stripe);
+      } else if (skin.pattern === 'galaxy') {
+        pxRect(ctx, ox, oy, s, 6, 5, 1, 1, skin.stripe);
+        pxRect(ctx, ox, oy, s, 9, 9, 1, 1, '#ffffff');
+      }
+
+      // Se for o último segmento, desenha o rabinho fofo abanando!
+      if (isTail && prevSeg) {
+        const tailWag = Math.round(Math.sin(tick * 0.25) * 1.5);
+        const dx = seg.x - prevSeg.x;
+        const dy = seg.y - prevSeg.y;
+        const tailTipColor = skin.pattern === 'siamese' ? skin.stripe : baseColor;
+
+        if (dx !== 0) {
+          const tx = dx > 0 ? 14 : -3;
+          pxRect(ctx, ox, oy, s, tx, 5 + tailWag, 5, 5, outline);
+          pxRect(ctx, ox, oy, s, tx + 1, 6 + tailWag, 3, 3, tailTipColor);
+        } else {
+          const ty = dy > 0 ? 14 : -3;
+          pxRect(ctx, ox, oy, s, 5 + tailWag, ty, 5, 5, outline);
+          pxRect(ctx, ox, oy, s, 6 + tailWag, ty + 1, 3, 3, tailTipColor);
+        }
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 4. DESENHO DOS ACESSÓRIOS E DA CABEÇA DO GATINHO
+     * =========================================================================
+     */
+    function drawCatHat(ctx, ox, oy, s, hatId, dir) {
+      if (!hatId || hatId === 'none') return;
+      const outline = '#3b2322';
+      const facingLeft = dir && dir.x < 0;
+
+      switch (hatId) {
+        case 'bow': // Laço de fita fofo (formato gravata-borboleta com abas marcadas, dobras e nó central)
+          pxRect(ctx, ox, oy, s, 8, 0, 3, 5, outline);  // aba esquerda
+          pxRect(ctx, ox, oy, s, 11, 1, 2, 3, outline); // nó central
+          pxRect(ctx, ox, oy, s, 13, 0, 3, 5, outline); // aba direita
+          pxRect(ctx, ox, oy, s, 9, 1, 2, 3, '#fb7185');
+          pxRect(ctx, ox, oy, s, 13, 1, 2, 3, '#fb7185');
+          pxRect(ctx, ox, oy, s, 9, 1, 1, 1, '#fecdd3');
+          pxRect(ctx, ox, oy, s, 14, 1, 1, 1, '#fecdd3');
+          pxRect(ctx, ox, oy, s, 10, 2, 1, 1, '#be123c');
+          pxRect(ctx, ox, oy, s, 13, 2, 1, 1, '#be123c');
+          pxRect(ctx, ox, oy, s, 11, 2, 2, 1, '#f43f5e');
+          break;
+
+        case 'flower': // Florzinha fofa de 5 pétalas arredondadas com brilho e miolo amarelo
+          pxRect(ctx, ox, oy, s, 11, -1, 3, 3, outline); // pétala topo
+          pxRect(ctx, ox, oy, s, 9, 1, 7, 3, outline);   // pétalas laterais
+          pxRect(ctx, ox, oy, s, 10, 3, 5, 3, outline);  // pétalas inferiores
+          pxRect(ctx, ox, oy, s, 12, 0, 1, 2, '#f472b6');
+          pxRect(ctx, ox, oy, s, 10, 1, 2, 2, '#f9a8d4');
+          pxRect(ctx, ox, oy, s, 13, 1, 2, 2, '#f9a8d4');
+          pxRect(ctx, ox, oy, s, 11, 4, 1, 1, '#ec4899');
+          pxRect(ctx, ox, oy, s, 13, 4, 1, 1, '#ec4899');
+          pxRect(ctx, ox, oy, s, 12, 0, 1, 1, '#ffffff');
+          pxRect(ctx, ox, oy, s, 10, 1, 1, 1, '#ffffff');
+          pxRect(ctx, ox, oy, s, 14, 1, 1, 1, '#ffffff');
+          pxRect(ctx, ox, oy, s, 11, 2, 3, 2, '#facc15');
+          pxRect(ctx, ox, oy, s, 12, 2, 1, 1, '#fef08a');
+          break;
+
+        case 'sprout': // Plantinha toda verde nascendo direto no topo central da cabecinha
+          pxRect(ctx, ox, oy, s, 7, 0, 2, 4, outline);   // caule
+          pxRect(ctx, ox, oy, s, 3, -3, 5, 3, outline);  // folha esquerda
+          pxRect(ctx, ox, oy, s, 8, -3, 5, 3, outline);  // folha direita
+          pxRect(ctx, ox, oy, s, 7, 0, 2, 3, '#15803d');
+          pxRect(ctx, ox, oy, s, 4, -2, 3, 1, '#22c55e');
+          pxRect(ctx, ox, oy, s, 9, -2, 3, 1, '#22c55e');
+          pxRect(ctx, ox, oy, s, 4, -2, 2, 1, '#86efac');
+          pxRect(ctx, ox, oy, s, 10, -2, 2, 1, '#86efac');
+          break;
+
+        case 'cap': // Boné Azul encaixado direto na cabeça (cobre as orelhas)
+          pxRect(ctx, ox, oy, s, 2, -1, 12, 4, outline);
+          pxRect(ctx, ox, oy, s, 3, 0, 10, 3, '#3b82f6');
+          pxRect(ctx, ox, oy, s, 6, 0, 4, 1, '#93c5fd');
+          if (facingLeft) {
+            pxRect(ctx, ox, oy, s, 0, 2, 14, 3, outline);
+            pxRect(ctx, ox, oy, s, 1, 3, 6, 1, '#1d4ed8');
+            pxRect(ctx, ox, oy, s, 7, 3, 6, 1, '#2563eb');
+          } else {
+            pxRect(ctx, ox, oy, s, 2, 2, 14, 3, outline);
+            pxRect(ctx, ox, oy, s, 3, 3, 6, 1, '#2563eb');
+            pxRect(ctx, ox, oy, s, 9, 3, 6, 1, '#1d4ed8');
+          }
+          break;
+
+        case 'normal_hat': // Chapéu normal clássico encaixado na cabeça (cobre as orelhas)
+          pxRect(ctx, ox, oy, s, 3, -2, 10, 5, outline);
+          pxRect(ctx, ox, oy, s, 4, -1, 8, 3, '#d97706');
+          pxRect(ctx, ox, oy, s, 4, 1, 8, 1, '#92400e');
+          pxRect(ctx, ox, oy, s, 0, 2, 16, 3, outline);
+          pxRect(ctx, ox, oy, s, 1, 3, 14, 1, '#b45309');
+          break;
+
+        case 'chef': // Chapéu de cozinheiro fofo e bufante assentado direto na cabeça
+          pxRect(ctx, ox, oy, s, 1, -3, 14, 5, outline);
+          pxRect(ctx, ox, oy, s, 2, -2, 12, 3, '#ffffff');
+          pxRect(ctx, ox, oy, s, 5, -2, 1, 2, '#cbd5e1');
+          pxRect(ctx, ox, oy, s, 10, -2, 1, 2, '#cbd5e1');
+          pxRect(ctx, ox, oy, s, 2, 1, 12, 4, outline);
+          pxRect(ctx, ox, oy, s, 3, 2, 10, 2, '#f8fafc');
+          break;
+
+        case 'tophat': // Cartola elegante preta com fita vermelha assentada na cabeça
+          pxRect(ctx, ox, oy, s, 3, -4, 10, 7, outline);
+          pxRect(ctx, ox, oy, s, 4, -3, 8, 5, '#1e293b');
+          pxRect(ctx, ox, oy, s, 5, -3, 1, 4, '#475569');
+          pxRect(ctx, ox, oy, s, 4, 1, 8, 1, '#ef4444');
+          pxRect(ctx, ox, oy, s, 0, 2, 16, 3, outline);
+          pxRect(ctx, ox, oy, s, 1, 3, 14, 1, '#0f172a');
+          break;
+
+        case 'witch': // Chapéu de bruxa pontudo roxo com fivela dourada cobrindo as orelhas
+          pxRect(ctx, ox, oy, s, 8, -5, 3, 2, outline);
+          pxRect(ctx, ox, oy, s, 6, -4, 4, 2, outline);
+          pxRect(ctx, ox, oy, s, 5, -2, 6, 2, outline);
+          pxRect(ctx, ox, oy, s, 3, 0, 10, 3, outline);
+          pxRect(ctx, ox, oy, s, 7, -4, 2, 1, '#a855f7');
+          pxRect(ctx, ox, oy, s, 6, -2, 4, 2, '#9333ea');
+          pxRect(ctx, ox, oy, s, 4, 0, 8, 2, '#7e22ce');
+          pxRect(ctx, ox, oy, s, 0, 2, 16, 3, outline);
+          pxRect(ctx, ox, oy, s, 1, 3, 14, 1, '#6b21a8');
+          pxRect(ctx, ox, oy, s, 6, 1, 4, 2, '#facc15');
+          pxRect(ctx, ox, oy, s, 7, 1, 2, 1, '#7e22ce');
+          break;
+      }
+    }
+
+    /**
+     * Desenha a Cabeça Quadradinha e Super Fofa do Gatinho (Chibi Pixel Art)
+     */
+    function drawCatHead(ctx, headSeg, dir, size, skin, hatId, tick, isEating) {
+      const s = size / 16;
+      const ox = headSeg.x * size;
+      const oy = headSeg.y * size;
+      const outline = '#3b2322';
+
+      let baseColor = skin.pattern === 'rainbow' ? getRainbowColor(0, tick) : skin.base;
+      let earColor = skin.pattern === 'siamese' ? skin.stripe : baseColor;
+
+      // Chapéus maiores cobrem o topo da cabeça e escondem as orelhinhas dentro deles
+      const hatsThatHideEars = ['cap', 'tophat', 'chef', 'normal_hat', 'witch'];
+      const hideEars = hatsThatHideEars.includes(hatId);
+
+      // 1. Orelhinhas pontudas pixel art (desenhadas apenas se não estiverem dentro de um chapéu)
+      if (!hideEars) {
+        // Orelha esquerda
+        pxRect(ctx, ox, oy, s, 2, 0, 4, 4, outline);
+        pxRect(ctx, ox, oy, s, 3, 1, 2, 3, earColor);
+        pxRect(ctx, ox, oy, s, 3, 2, 1, 1, skin.earInner);
+
+        // Orelha direita
+        pxRect(ctx, ox, oy, s, 10, 0, 4, 4, outline);
+        pxRect(ctx, ox, oy, s, 11, 1, 2, 3, earColor);
+        pxRect(ctx, ox, oy, s, 12, 2, 1, 1, skin.earInner);
+      }
+
+      // 2. Cabeça quadradinha fofa (14x11)
+      pxRect(ctx, ox, oy, s, 1, 3, 14, 11, outline);
+      pxRect(ctx, ox, oy, s, 2, 4, 12, 9, baseColor);
+
+      // 3. Detalhes faciais específicos por pelagem
+      if (skin.pattern === 'tabby' || skin.pattern === 'rainbow') {
+        // Risquinhos na testa e bochechas (estilo gatinho laranja rajado!)
+        const stripe = skin.pattern === 'rainbow' ? '#ffffff' : skin.stripe;
+        pxRect(ctx, ox, oy, s, 6, 4, 1, 2, stripe);
+        pxRect(ctx, ox, oy, s, 9, 4, 1, 2, stripe);
+        // Risquinhos laterais nas bochechas
+        pxRect(ctx, ox, oy, s, 2, 7, 2, 1, stripe);
+        pxRect(ctx, ox, oy, s, 12, 7, 2, 1, stripe);
+      } else if (skin.pattern === 'tuxedo') {
+        // Focinho branco fofo em formato de triângulo/quadradinho
+        pxRect(ctx, ox, oy, s, 5, 8, 6, 5, skin.belly);
+        pxRect(ctx, ox, oy, s, 7, 6, 2, 2, skin.belly);
+      } else if (skin.pattern === 'siamese') {
+        // Máscara chocolate no focinho
+        pxRect(ctx, ox, oy, s, 5, 7, 6, 5, skin.stripe);
+      } else if (skin.pattern === 'calico') {
+        pxRect(ctx, ox, oy, s, 2, 4, 4, 4, skin.stripe);
+        pxRect(ctx, ox, oy, s, 10, 4, 4, 4, skin.spot2);
+      } else if (skin.pattern === 'strawberry') {
+        pxRect(ctx, ox, oy, s, 4, 5, 1, 1, skin.stripe);
+        pxRect(ctx, ox, oy, s, 11, 5, 1, 1, skin.stripe);
+      } else if (skin.pattern === 'galaxy') {
+        pxRect(ctx, ox, oy, s, 7, 4, 2, 2, skin.stripe);
+      }
+
+      // 4. Olhinhos brilhantes e expressivos (deslocam levemente na direção do movimento)
+      const lookX = dir.x;
+      const lookY = dir.y > 0 ? 1 : 0;
+
+      // Olho esquerdo
+      pxRect(ctx, ox, oy, s, 4 + lookX, 7 + lookY, 2, 2, skin.eye);
+      pxRect(ctx, ox, oy, s, 4 + lookX, 7 + lookY, 1, 1, '#ffffff');
+
+      // Olho direito
+      pxRect(ctx, ox, oy, s, 10 + lookX, 7 + lookY, 2, 2, skin.eye);
+      pxRect(ctx, ox, oy, s, 10 + lookX, 7 + lookY, 1, 1, '#ffffff');
+
+      // 5. Bochechinhas rosadas kawaii
+      pxRect(ctx, ox, oy, s, 3, 9, 2, 1, '#ff8fab');
+      pxRect(ctx, ox, oy, s, 11, 9, 2, 1, '#ff8fab');
+
+      // 6. Narizinho e boquinha de gato (:3)
+      pxRect(ctx, ox, oy, s, 7, 9, 2, 1, skin.nose);
+      if (isEating) {
+        // Boquinha aberta fofa "O" quando está perto ou comendo o peixe!
+        pxRect(ctx, ox, oy, s, 7, 10, 2, 2, '#be123c');
+      } else {
+        pxRect(ctx, ox, oy, s, 6, 11, 1, 1, outline);
+        pxRect(ctx, ox, oy, s, 9, 11, 1, 1, outline);
+      }
+
+      // 7. Bigodinhos pixel art nas laterais
+      pxRect(ctx, ox, oy, s, 0, 8, 2, 1, outline);
+      pxRect(ctx, ox, oy, s, 0, 10, 2, 1, outline);
+      pxRect(ctx, ox, oy, s, 14, 8, 2, 1, outline);
+      pxRect(ctx, ox, oy, s, 14, 10, 2, 1, outline);
+
+      // 8. Acessório (Chapéu ou Enfeite) bem encaixado no topo da cabeça
+      drawCatHat(ctx, ox, oy, s, hatId, dir);
+    }
+
+    /**
+     * =========================================================================
+     * 5. LÓGICA PRINCIPAL DO JOGO DA COBRINHA (GATINHO & PEIXINHO)
+     * =========================================================================
+     */
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+
+    let gameState = 'START'; // 'START' | 'PLAYING' | 'PAUSED' | 'GAMEOVER'
+    let tickSpeed = 125; // ms por passo
+    let lastMoveTime = 0;
+    let animTick = 0;
+
+    let catSegments = [];
+    let currentDir = { x: 1, y: 0 };
+    let inputQueue = [];
+    let fish = { x: 11, y: 8 };
+    let score = 0;
+    let particles = [];
+    let eatMouthTimer = 0;
+
+    function getEquippedSkinObj() {
+      return CAT_SKINS.find(s => s.id === playerData.equippedSkin) || CAT_SKINS[0];
+    }
+
+    function updateHUD() {
+      document.getElementById('scoreDisplay').textContent = score;
+      document.getElementById('highScoreDisplay').textContent = playerData.highScore;
+      document.getElementById('walletDisplay').textContent = playerData.wallet;
+      document.getElementById('shopWalletDisplay').textContent = playerData.wallet;
+    }
+
+    function spawnFish() {
+      const occupied = new Set(catSegments.map(s => `${s.x},${s.y}`));
+      const freeCells = [];
+      for (let y = 1; y < GRID_SIZE - 1; y++) {
+        for (let x = 1; x < GRID_SIZE - 1; x++) {
+          if (!occupied.has(`${x},${y}`)) {
+            freeCells.push({ x, y });
+          }
+        }
+      }
+      if (freeCells.length === 0) {
+        for (let y = 0; y < GRID_SIZE; y++) {
+          for (let x = 0; x < GRID_SIZE; x++) {
+            if (!occupied.has(`${x},${y}`)) freeCells.push({ x, y });
+          }
+        }
+      }
+      if (freeCells.length > 0) {
+        fish = freeCells[Math.floor(Math.random() * freeCells.length)];
+      }
+    }
+
+    function spawnEatParticles(gx, gy) {
+      const cx = (gx + 0.5) * CELL_PX;
+      const cy = (gy + 0.5) * CELL_PX;
+      const colors = ['#ff5c8a', '#facc15', '#38bdf8', '#ffffff'];
+      for (let i = 0; i < 10; i++) {
+        const angle = (Math.PI * 2 * i) / 10;
+        const speed = 1.2 + Math.random() * 1.8;
+        particles.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 0.6,
+          life: 24,
+          color: colors[i % colors.length]
+        });
+      }
+    }
+
+    function resetGame() {
+      catSegments = [
+        { x: 6, y: 8 },
+        { x: 5, y: 8 },
+        { x: 4, y: 8 }
+      ];
+      currentDir = { x: 1, y: 0 };
+      inputQueue = [];
+      score = 0;
+      particles = [];
+      eatMouthTimer = 0;
+      spawnFish();
+      updateHUD();
+    }
+
+    function hideAllOverlays() {
+      document.getElementById('startOverlay').classList.add('hidden');
+      document.getElementById('pauseOverlay').classList.add('hidden');
+      document.getElementById('gameOverOverlay').classList.add('hidden');
+    }
+
+    function startGame() {
+      sfx.playClick();
+      resetGame();
+      hideAllOverlays();
+      gameState = 'PLAYING';
+      lastMoveTime = performance.now();
+    }
+
+    function triggerGameOver(reasonText) {
+      gameState = 'GAMEOVER';
+      sfx.playGameOver();
+
+      let isNewRecord = false;
+      if (score > playerData.highScore) {
+        playerData.highScore = score;
+        isNewRecord = true;
+        setTimeout(() => sfx.playRecord(), 420);
+      }
+      persistSave();
+      updateHUD();
+
+      document.getElementById('gameOverReason').textContent = reasonText;
+      document.getElementById('finalScore').textContent = score;
+      document.getElementById('finalBest').textContent = playerData.highScore;
+      document.getElementById('newRecordBadge').style.display = isNewRecord ? 'block' : 'none';
+      document.getElementById('gameOverOverlay').classList.remove('hidden');
+    }
+
+    function stepSimulation() {
+      if (inputQueue.length > 0) {
+        currentDir = inputQueue.shift();
+      }
+
+      const head = catSegments[0];
+      const nextHead = {
+        x: head.x + currentDir.x,
+        y: head.y + currentDir.y
+      };
+
+      // Colisão com as bordas do jardim
+      if (
+        nextHead.x < 0 ||
+        nextHead.x >= GRID_SIZE ||
+        nextHead.y < 0 ||
+        nextHead.y >= GRID_SIZE
+      ) {
+        triggerGameOver('O gatinho bateu na cerquinha do jardim!');
+        return;
+      }
+
+      // Colisão com o próprio corpo alongado (ignora a pontinha do rabo se não vai crescer)
+      const willEat = nextHead.x === fish.x && nextHead.y === fish.y;
+      const bodyLimit = willEat ? catSegments.length : catSegments.length - 1;
+      for (let i = 0; i < bodyLimit; i++) {
+        if (catSegments[i].x === nextHead.x && catSegments[i].y === nextHead.y) {
+          triggerGameOver('O gatinho tropeçou no próprio rabinho!');
+          return;
+        }
+      }
+
+      // Avança a cabeça e cresce o corpo contínuo se comeu o peixinho
+      catSegments.unshift(nextHead);
+
+      if (willEat) {
+        score += 1;
+        playerData.wallet += 1;
+        if (score > playerData.highScore) {
+          playerData.highScore = score;
+        }
+        persistSave();
+        updateHUD();
+        sfx.playEatFish();
+        spawnEatParticles(fish.x, fish.y);
+        eatMouthTimer = 6;
+        spawnFish();
+      } else {
+        catSegments.pop();
+      }
+
+      if (eatMouthTimer > 0) eatMouthTimer--;
+    }
+
+    /**
+     * Desenha o Cenário Gramado Pastel Pixel Art
+     */
+    function drawBackground() {
+      for (let y = 0; y < GRID_SIZE; y++) {
+        for (let x = 0; x < GRID_SIZE; x++) {
+          const isEven = (x + y) % 2 === 0;
+          ctx.fillStyle = isEven ? '#dcfce7' : '#d9f99d';
+          ctx.fillRect(x * CELL_PX, y * CELL_PX, CELL_PX, CELL_PX);
+
+          // Pequenos tufinhos de grama pixelados decorativos
+          if ((x * 7 + y * 13) % 11 === 0) {
+            ctx.fillStyle = '#86efac';
+            ctx.fillRect(x * CELL_PX + 10, y * CELL_PX + 14, 3, 3);
+            ctx.fillRect(x * CELL_PX + 16, y * CELL_PX + 12, 3, 5);
+          }
+        }
+      }
+    }
+
+    function drawParticles() {
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life -= 1;
+
+        ctx.fillStyle = p.color;
+        ctx.fillRect(Math.round(p.x), Math.round(p.y), 4, 4);
+
+        if (p.life <= 0) {
+          particles.splice(i, 1);
+        }
+      }
+    }
+
+    function renderGame() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      drawBackground();
+
+      // Desenha o peixinho azul claro
+      drawPixelFish(ctx, fish.x, fish.y, CELL_PX, animTick);
+
+      const skin = getEquippedSkinObj();
+      const hatId = playerData.equippedHat;
+
+      // Desenha o corpo do gatinho de trás para frente (para a cabeça sobrepor o pescoço perfeitamente)
+      for (let i = catSegments.length - 1; i >= 1; i--) {
+        const seg = catSegments[i];
+        const prevSeg = catSegments[i - 1];
+        const nextSeg = i < catSegments.length - 1 ? catSegments[i + 1] : null;
+        drawCatBodySegment(ctx, seg, prevSeg, nextSeg, i, catSegments.length, CELL_PX, skin, animTick);
+      }
+
+      // Desenha a cabeça do gatinho na posição 0
+      if (catSegments.length > 0) {
+        const head = catSegments[0];
+        const distToFish = Math.abs(head.x - fish.x) + Math.abs(head.y - fish.y);
+        const isMouthOpen = eatMouthTimer > 0 || distToFish <= 2;
+        drawCatHead(ctx, head, currentDir, CELL_PX, skin, hatId, animTick, isMouthOpen);
+      }
+
+      drawParticles();
+    }
+
+    function gameLoop(timestamp) {
+      animTick += 1;
+
+      if (gameState === 'PLAYING') {
+        if (timestamp - lastMoveTime >= tickSpeed) {
+          stepSimulation();
+          lastMoveTime = timestamp;
+        }
+      }
+
+      renderGame();
+      renderShopPreview();
+      requestAnimationFrame(gameLoop);
+    }
+
+    /**
+     * =========================================================================
+     * 6. CONTROLES (TECLADO + D-PAD + SWIPE TOUCH)
+     * =========================================================================
+     */
+    function queueDirection(dirName) {
+      if (gameState !== 'PLAYING') return;
+
+      const map = {
+        UP: { x: 0, y: -1 },
+        DOWN: { x: 0, y: 1 },
+        LEFT: { x: -1, y: 0 },
+        RIGHT: { x: 1, y: 0 }
+      };
+      const next = map[dirName];
+      if (!next) return;
+
+      const lastPlanned = inputQueue.length > 0 ? inputQueue[inputQueue.length - 1] : currentDir;
+      // Impede reversão direta de 180 graus
+      if (next.x === -lastPlanned.x && next.y === -lastPlanned.y) return;
+      if (next.x === lastPlanned.x && next.y === lastPlanned.y) return;
+
+      if (inputQueue.length < 2) {
+        inputQueue.push(next);
+      }
+    }
+
+    window.addEventListener('keydown', (e) => {
+      const key = e.key.toLowerCase();
+      if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(key)) {
+        if (document.getElementById('shopModal').classList.contains('hidden')) {
+          e.preventDefault();
+        }
+      }
+
+      if (key === 'arrowup' || key === 'w') queueDirection('UP');
+      else if (key === 'arrowdown' || key === 's') queueDirection('DOWN');
+      else if (key === 'arrowleft' || key === 'a') queueDirection('LEFT');
+      else if (key === 'arrowright' || key === 'd') queueDirection('RIGHT');
+      else if (key === 'p' || key === 'escape') {
+        if (gameState === 'PLAYING') {
+          gameState = 'PAUSED';
+          document.getElementById('pauseOverlay').classList.remove('hidden');
+        } else if (gameState === 'PAUSED') {
+          gameState = 'PLAYING';
+          document.getElementById('pauseOverlay').classList.add('hidden');
+          lastMoveTime = performance.now();
+        }
+      }
+    });
+
+    document.querySelectorAll('.dpad-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        sfx.init();
+        queueDirection(btn.dataset.dir);
+      });
+    });
+
+    // Suporte a deslizar o dedo (swipe) no canvas
+    let touchStartX = 0;
+    let touchStartY = 0;
+    canvas.addEventListener('touchstart', (e) => {
+      if (e.touches.length > 0) {
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }
+    }, { passive: true });
+
+    canvas.addEventListener('touchend', (e) => {
+      if (e.changedTouches.length > 0) {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 20 || Math.abs(dy) > 20) {
+          if (Math.abs(dx) > Math.abs(dy)) {
+            queueDirection(dx > 0 ? 'RIGHT' : 'LEFT');
+          } else {
+            queueDirection(dy > 0 ? 'DOWN' : 'UP');
+          }
+        }
+      }
+    }, { passive: true });
+
+    /**
+     * =========================================================================
+     * 7. SISTEMA DA LOJINHA (ABAS: CORES & ACESSÓRIOS + PRÉVIA AO VIVO)
+     * =========================================================================
+     */
+    let currentShopTab = 'skins';
+    let stateBeforeShop = 'START';
+
+    const previewCanvas = document.getElementById('previewCanvas');
+    const previewCtx = previewCanvas.getContext('2d');
+
+    function renderShopPreview() {
+      if (document.getElementById('shopModal').classList.contains('hidden')) return;
+
+      previewCtx.clearRect(0, 0, previewCanvas.width, previewCanvas.height);
+      // Fundo gramado
+      previewCtx.fillStyle = '#dcfce7';
+      previewCtx.fillRect(0, 0, 144, 64);
+
+      const skin = getEquippedSkinObj();
+      const hatId = playerData.equippedHat;
+      const cell = 32;
+
+      // Desenha um gatinho de 3 segmentos caminhando na pré-visualização
+      const demoBody = [
+        { x: 2.5, y: 0.75 },
+        { x: 1.5, y: 0.75 },
+        { x: 0.5, y: 0.75 }
+      ];
+
+      drawCatBodySegment(previewCtx, demoBody[2], demoBody[1], null, 2, 3, cell, skin, animTick);
+      drawCatBodySegment(previewCtx, demoBody[1], demoBody[0], demoBody[2], 1, 3, cell, skin, animTick);
+      drawCatHead(previewCtx, demoBody[0], { x: 1, y: 0 }, cell, skin, hatId, animTick, false);
+    }
+
+    function drawItemThumbnail(itemCanvas, type, item) {
+      const tCtx = itemCanvas.getContext('2d');
+      tCtx.clearRect(0, 0, 64, 64);
+      tCtx.fillStyle = '#f1f5f9';
+      tCtx.fillRect(0, 0, 64, 64);
+
+      if (type === 'skins') {
+        drawCatHead(tCtx, { x: 0.4, y: 0.45 }, { x: 0, y: 0 }, 36, item, 'none', 0, false);
+      } else {
+        // Desenha a cabeça do gatinho atual usando o acessório do card
+        const currentSkin = getEquippedSkinObj();
+        drawCatHead(tCtx, { x: 0.4, y: 0.55 }, { x: 0, y: 0 }, 36, currentSkin, item.id, 0, false);
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toastMsg');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => {
+        el.classList.remove('show');
+      }, 2200);
+    }
+
+    function renderShopGrid() {
+      const grid = document.getElementById('shopGrid');
+      grid.innerHTML = '';
+
+      const skinObj = getEquippedSkinObj();
+      const hatObj = CAT_HATS.find(h => h.id === playerData.equippedHat) || CAT_HATS[0];
+      document.getElementById('previewSkinName').textContent = `Pelagem: ${skinObj.name}`;
+      document.getElementById('previewHatName').textContent = `Acessório: ${hatObj.name}`;
+
+      const items = currentShopTab === 'skins' ? CAT_SKINS : CAT_HATS;
+      const unlockedList = currentShopTab === 'skins' ? playerData.unlockedSkins : playerData.unlockedHats;
+      const equippedId = currentShopTab === 'skins' ? playerData.equippedSkin : playerData.equippedHat;
+
+      items.forEach(item => {
+        const isUnlocked = unlockedList.includes(item.id);
+        const isEquipped = equippedId === item.id;
+
+        const card = document.createElement('div');
+        card.className = `shop-item-card ${isEquipped ? 'equipped' : ''} ${item.special ? 'special' : ''}`;
+
+        if (item.special) {
+          const tag = document.createElement('span');
+          tag.className = 'special-tag';
+          tag.textContent = '★ ESPECIAL';
+          card.appendChild(tag);
+        }
+
+        const thumb = document.createElement('canvas');
+        thumb.width = 64;
+        thumb.height = 64;
+        thumb.className = 'item-icon-canvas';
+        drawItemThumbnail(thumb, currentShopTab, item);
+        card.appendChild(thumb);
+
+        const title = document.createElement('div');
+        title.className = 'item-name';
+        title.textContent = item.name;
+        card.appendChild(title);
+
+        const desc = document.createElement('div');
+        desc.className = 'item-desc';
+        desc.textContent = item.desc;
+        card.appendChild(desc);
+
+        const btn = document.createElement('button');
+        btn.className = 'pixel-btn item-action-btn';
+
+        if (isEquipped) {
+          btn.classList.add('orange');
+          btn.textContent = '✔ EQUIPADO';
+          btn.disabled = true;
+        } else if (isUnlocked) {
+          btn.classList.add('green');
+          btn.textContent = 'EQUIPAR';
+          btn.addEventListener('click', () => {
+            if (currentShopTab === 'skins') playerData.equippedSkin = item.id;
+            else playerData.equippedHat = item.id;
+            persistSave();
+            sfx.playEquip();
+            renderShopGrid();
+            showToast(`Equipado: ${item.name}!`);
+          });
+        } else {
+          btn.classList.add('blue');
+          btn.textContent = `🐟 ${item.price}`;
+          if (playerData.wallet < item.price) {
+            btn.disabled = true;
+          }
+          btn.addEventListener('click', () => {
+            if (playerData.wallet >= item.price) {
+              playerData.wallet -= item.price;
+              if (currentShopTab === 'skins') {
+                playerData.unlockedSkins.push(item.id);
+                playerData.equippedSkin = item.id;
+              } else {
+                playerData.unlockedHats.push(item.id);
+                playerData.equippedHat = item.id;
+              }
+              persistSave();
+              updateHUD();
+              sfx.playBuy();
+              renderShopGrid();
+              showToast(`Você comprou: ${item.name}! 🎉`);
+            }
+          });
+        }
+
+        card.appendChild(btn);
+        grid.appendChild(card);
+      });
+    }
+
+    function openShop() {
+      sfx.playClick();
+      stateBeforeShop = gameState;
+      if (gameState === 'PLAYING') {
+        gameState = 'PAUSED';
+        document.getElementById('pauseOverlay').classList.remove('hidden');
+      }
+      updateHUD();
+      renderShopGrid();
+      document.getElementById('shopModal').classList.remove('hidden');
+    }
+
+    function closeShop() {
+      sfx.playClick();
+      document.getElementById('shopModal').classList.add('hidden');
+    }
+
+    // Eventos dos botões de interface
+    document.getElementById('btnOpenShop').addEventListener('click', openShop);
+    document.getElementById('btnStartShop').addEventListener('click', openShop);
+    document.getElementById('btnPauseShop').addEventListener('click', openShop);
+    document.getElementById('btnOverShop').addEventListener('click', openShop);
+    document.getElementById('btnCloseShop').addEventListener('click', closeShop);
+
+    document.querySelectorAll('.shop-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        sfx.playClick();
+        document.querySelectorAll('.shop-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        currentShopTab = tab.dataset.tab;
+        renderShopGrid();
+      });
+    });
+
+    document.getElementById('btnStartGame').addEventListener('click', startGame);
+    document.getElementById('btnRestartGame').addEventListener('click', startGame);
+
+    document.getElementById('btnResumeGame').addEventListener('click', () => {
+      sfx.playClick();
+      document.getElementById('pauseOverlay').classList.add('hidden');
+      gameState = 'PLAYING';
+      lastMoveTime = performance.now();
+    });
+
+    document.getElementById('btnSound').addEventListener('click', (e) => {
+      sfx.muted = !sfx.muted;
+      e.currentTarget.textContent = sfx.muted ? '🔇' : '🔊';
+      if (!sfx.muted) sfx.playClick();
+    });
+
+    document.querySelectorAll('.speed-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        sfx.playClick();
+        document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        tickSpeed = Number(btn.dataset.speed);
+      });
+    });
+
+    // Inicialização ao carregar a página
+    window.onload = function () {
+      resetGame();
+      updateHUD();
+      requestAnimationFrame(gameLoop);
+    };
+  </script>
+</body>
+</html>
